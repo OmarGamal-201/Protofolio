@@ -1,0 +1,111 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f7f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 60px 20px;
+  }
+
+  .skills-section {
+    width: 100%;
+    max-width: 860px;
+    text-align: center;
+  }
+
+  .skills-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #b0a99f;
+    margin-bottom: 12px;
+  }
+
+  .skills-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    color: #1a1714;
+    margin-bottom: 48px;
+    line-height: 1;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: default;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-chip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .skill-chip:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+
+  .skill-chip:hover::before { opacity: 1; }
+
+  /* Color variants */
+  .chip-1 { background: #1a1714; color: #f8f7f4; }
+  .chip-2 { background: #e8e2d9; color: #1a1714; border: 1.5px solid #d4ccc0; }
+  .chip-3 { background: #4a7c59; color: #fff; }
+  .chip-4 { background: #c9703c; color: #fff; }
+  .chip-5 { background: #3b6ea5; color: #fff; }
+  .chip-6 { background: #f8f7f4; color: #1a1714; border: 1.5px solid #e0d9cf; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .chip-7 { background: #7b5ea7; color: #fff; }
+
+  .skill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  /* Animation on load */
+  .skill-chip {
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .skill-chip:nth-child(1) { animation-delay: 0.05s; }
+  .skill-chip:nth-child(2) { animation-delay: 0.10s; }
+  .skill-chip:nth-child(3) { animation-delay: 0.15s; }
+  .skill-chip:nth-child(4) { animation-delay: 0.20s; }
+  .skill-chip:nth-child(5) { animation-delay: 0.25s; }
+  .skill-chip:nth-child(6) { animation-delay: 0.30s; }
+  .skill-chip:nth-child(7) { animation-delay: 0.35s; }
